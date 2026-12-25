@@ -1,0 +1,120 @@
+:root {
+  --page-bg: #f4f7f5;
+  --body-bg: #0b241d;
+  --screen-bg: #143a30;
+  --btn-num: #1c4c3f;
+  --btn-num-hover: #245e4e;
+  --btn-fn: #2b6655;
+  --btn-fn-hover: #357a66;
+  --accent: #eab308;
+  --accent-hover: #facc15;
+  --accent-text: #142014;
+  --text-main: #f0fdf4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--page-bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: 20px;
+}
+
+.calc-shell {
+  width: 330px;
+  background: var(--body-bg);
+  border-radius: 26px;
+  padding: 18px;
+  box-shadow: 0 24px 48px rgba(11, 36, 29, 0.28);
+}
+
+.screen {
+  position: relative;
+  background: var(--screen-bg);
+  border-radius: 14px;
+  padding: 46px 18px 16px;
+  margin-bottom: 16px;
+  min-height: 118px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.del-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 11px;
+  background: var(--btn-fn);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.del-btn:hover {
+  background: var(--btn-fn-hover);
+}
+
+.display {
+  color: var(--text-main);
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1;
+  word-break: break-all;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn {
+  height: 62px;
+  border: none;
+  border-radius: 14px;
+  background: var(--btn-num);
+  color: var(--text-main);
+  font-size: 1.35rem;
+  cursor: pointer;
+  transition: background-color 0.12s ease, transform 0.06s ease;
+}
+
+.btn:hover {
+  background: var(--btn-num-hover);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-fn {
+  background: var(--btn-fn);
+}
+
+.btn-fn:hover {
+  background: var(--btn-fn-hover);
+}
+
+.btn-op {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.btn-op:hover {
+  background: var(--accent-hover);
+}
+
+.btn-zero {
+  grid-column: span 2;
+}
