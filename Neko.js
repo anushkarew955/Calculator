@@ -1,13 +1,31 @@
 const displayEl = document.getElementById("display");
 const shellEl = document.querySelector(".calc-shell");
+const opButtons = shellEl.querySelectorAll("[data-operator]");
 
 let current = "0";
 let previous = null;
 let operator = null;
+let lastOperand = null;
 let resetNext = false;
+
+function formatResult(num) {
+  if (!Number.isFinite(num)) return "Error";
+  return String(Number(num.toPrecision(12)));
+}
+
+function syncOperatorHighlight() {
+  opButtons.forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.operator === operator && resetNext);
+    btn.setAttribute(
+      "aria-pressed",
+      String(btn.dataset.operator === operator && resetNext)
+    );
+  });
+}
 
 function render() {
   displayEl.textContent = current;
+  syncOperatorHighlight();
 }
 
 function inputDigit(digit) {
@@ -32,6 +50,7 @@ function clearAll() {
   current = "0";
   previous = null;
   operator = null;
+  lastOperand = null;
   resetNext = false;
 }
 
@@ -51,7 +70,7 @@ function toggleSign() {
 function percent() {
   if (current === "Error") return;
   const val = parseFloat(current) / 100;
-  current = Number.isFinite(val) ? String(Number(val.toPrecision(12))) : "Error";
+  current = formatResult(val);
 }
 
 function calculate(a, b, op) {
@@ -66,24 +85,32 @@ function calculate(a, b, op) {
 
 function setOperator(nextOp) {
   if (current === "Error") return;
+
   if (operator && !resetNext && previous !== null) {
     const res = calculate(previous, current, operator);
-    current = Number.isFinite(res) ? String(Number(res.toPrecision(12))) : "Error";
+    current = formatResult(res);
     previous = current === "Error" ? null : current;
-  } else {
+  } else if (current !== "Error") {
     previous = current;
   }
+
   operator = nextOp;
+  lastOperand = null;
   resetNext = true;
 }
 
 function evaluate() {
-  if (!operator || previous === null || current === "Error") return;
-  const res = calculate(previous, current, operator);
-  current = Number.isFinite(res) ? String(Number(res.toPrecision(12))) : "Error";
-  previous = null;
-  operator = null;
-  resetNext = true;
+  if (current === "Error") return;
+
+  if (operator && previous !== null) {
+    const operand = resetNext && lastOperand !== null ? lastOperand : current;
+    if (!resetNext) lastOperand = current;
+
+    const res = calculate(previous, operand, operator);
+    current = formatResult(res);
+    previous = current === "Error" ? null : current;
+    resetNext = true;
+  }
 }
 
 shellEl.addEventListener("click", (e) => {
@@ -106,3 +133,4 @@ shellEl.addEventListener("click", (e) => {
 });
 
 render();
+
