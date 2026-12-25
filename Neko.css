@@ -118,3 +118,8 @@ body {
 .btn-zero {
   grid-column: span 2;
 }
+.btn-op.is-active {
+  outline: 2px solid var(--text-main);
+  outline-offset: -3px;
+  filter: brightness(1.08);
+}
